@@ -1,38 +1,40 @@
-# Winkelbeveiliging (Ingangsteller) met Arduino
+# Store Security (Entrance Counter) with Arduino
 
-Dit Arduino-project telt het aantal personen dat een ruimte binnenkomt en verlaat, en geeft visuele en hoorbare feedback wanneer de maximale capaciteit wordt bereikt.
+This Arduino project counts the number of people entering and leaving a space and provides visual and audible feedback when the maximum capacity is reached.
 
-## Functies
+## Features
 
-- **Maximale capaciteit instellen**: Druk op `button_0` om de waarde te verhogen en `button_1` om te bevestigen en de teller te starten.
-- **In- en uitgang tellen**: Eén sensor verhoogt de teller (ingang), de andere verlaagt deze (uitgang).
-- **Display**: 4-cijferige 7-segment display toont de huidige teller of “OVERFLOW” als de capaciteit bereikt is.
-- **LED-indicatie**:
-  - 1–25% → LED1 aan
-  - 26–50% → LED1+2
-  - 51–75% → LED1+2+3
-  - 76–100% → LED1+2+3+4
-- **Buzzer**: Zoemt wanneer de maximale capaciteit is bereikt; toonhoogte instelbaar met potentiometer.
-- **Struct `TOESTAND`**: Houdt `max`, `teller` en `seconden` bij.
-- **Dynamische array**: Slaat elke verandering van de teller op voor logging.
-- **Seriële monitor**: Toont continu de actuele situatie van teller, max en tijd.
+* **Set maximum capacity**: Press `button_0` to increase the value and `button_1` to confirm and start the counter.
+* **Count entries and exits**: One sensor increments the counter (entry), the other decrements it (exit).
+* **Display**: 4-digit 7-segment display shows the current counter or “OVERFLOW” when capacity is reached.
+* **LED indication**:
+
+  * 1–25% → LED1 on
+  * 26–50% → LED1+2
+  * 51–75% → LED1+2+3
+  * 76–100% → LED1+2+3+4
+* **Buzzer**: Sounds when the maximum capacity is reached; pitch adjustable with a potentiometer.
+* **Struct `TOESTAND`**: Tracks `max`, `counter`, and `seconds`.
+* **Dynamic array**: Records every change in the counter for logging.
+* **Serial monitor**: Continuously displays the current counter, max, and time.
 
 ## Hardware
 
-- Arduino (bijv. Uno)
-- Multifunction shield met:
-  - 4-cijferige 7-segment display
-  - 4 LEDs
-  - 3 knoppen
-  - Potentiometer
-  - Buzzer
-- Twee digitale sensors of HC-SR04 ultrasonic sensoren
+* Arduino (e.g., Uno)
+* Multifunction shield with:
 
-## Software overzicht
+  * 4-digit 7-segment display
+  * 4 LEDs
+  * 3 buttons
+  * Potentiometer
+  * Buzzer
+* Two digital sensors or HC-SR04 ultrasonic sensors
 
-- Interrupts voor knoppen en sensoren
-- Timers voor seconden en automatische reset
-- Gebruik van pointers en functies met pass-by-value en pass-by-reference
-- Dynamische geheugenallocatie (`malloc`/`calloc`/`free`)
-- Arrays voor bv. buzzerfrequenties
-- Eigen libraries voor shield functionaliteiten
+## Software Overview
+
+* Interrupts for buttons and sensors
+* Timers for seconds and automatic reset
+* Use of pointers and functions with pass-by-value and pass-by-reference
+* Dynamic memory allocation (`malloc`/`calloc`/`free`)
+* Arrays for e.g., buzzer frequencies
+* Custom libraries for shield functionalities
